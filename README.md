@@ -20,6 +20,12 @@ Brotlic (or BrotliC) is a thin wrapper around [brotli](https://github.com/google
 
 A __C__ compiler is required for building [brotli](https://github.com/google/brotli) with cargo.
 
+When building from a git checkout, initialize the bundled Brotli C submodule first:
+
+```sh
+git submodule update --init --recursive
+```
+
 ## Usage
 
 Brotlic provides Rust bindings to all compression and decompression APIs. On the fly compression and

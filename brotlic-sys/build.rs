@@ -4,6 +4,14 @@ use std::path::PathBuf;
 fn main() {
     let manifest_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
     let include_dir = manifest_dir.join("brotli/c/include");
+    let required_source = manifest_dir.join("brotli/c/common/constants.c");
+
+    if !required_source.exists() {
+        panic!(
+            "missing Brotli C sources at {}. If building from a git checkout, run `git submodule update --init --recursive` first.",
+            required_source.display()
+        );
+    }
 
     cc::Build::new()
         .files(&[
